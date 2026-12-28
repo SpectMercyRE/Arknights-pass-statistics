@@ -167,6 +167,9 @@ python _make_icon.py <图标源图>   # 更换应用图标
 
 Newest first. Version numbers track the app version.
 
+### v3.0.3
+- Added Series 56.0 with seven operators and 14 passes.
+
 ### v3.0.2
 - Fixed cards popping back in when toggling one while a search or filter was active.
 - The clear (×) button in the search box no longer pulls up the keyboard.

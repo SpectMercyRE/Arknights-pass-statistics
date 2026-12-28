@@ -829,7 +829,7 @@
     <div class="about-scroll">
       <div class="about-app">
         <div class="about-logo"><img src="images/logo.png" alt="" onerror="this.style.display='none'"></div>
-        <div class="about-name">明日方舟通行认证收集册 <span class="about-ver">v3.0.2</span></div>
+        <div class="about-name">明日方舟通行认证收集册 <span class="about-ver">v3.0.3</span></div>
         <div class="about-sub">个人学习交流用途 · 数据仅存本地</div>
       </div>
       <div class="about-sec">简介</div>
@@ -846,6 +846,7 @@
       <p class="about-p">本项目为个人学习交流用途制作，纯前端应用，打包为安卓客户端<br>本软件的全部数据仅存储在设备本地，不会上传任何服务器以及收集任何信息<br>明日方舟，明日方舟终末地及相关名称、素材版权归上海鹰角网络科技有限公司所有</p>
       <div class="about-sec">更新日志</div>
       <div class="about-log">
+        <div class="log-item"><div class="log-ver">v3.0.3</div><div class="log-desc">新增通行认证 56.0，共 7 位干员、14 款通行证。</div></div>
         <div class="log-item"><div class="log-ver">v3.0.2</div><div class="log-desc">修复搜索后勾选卡片重新浮现的问题。<br>目前点击按钮清空搜索栏后不再会弹出输入法。</div></div>
         <div class="log-item"><div class="log-ver">v3.0.1</div><div class="log-desc">图片预览升级：当前可对图片进行放大查看。</div></div>
         <div class="log-item"><div class="log-ver">v3.0.0</div><div class="log-desc">重构代码，软件引擎升级，大幅优化渲染逻辑，目前所有动画都会正常播放。</div></div>
@@ -1221,6 +1222,10 @@
       Sharp: 'Sharp(卫戍协议)', Stormeye: 'Stormeye(卫戍协议)',
       Touch: 'Touch(卫戍协议)', Tulip: '郁金香(卫戍协议)'
     };
+    // Keep existing collection keys and avatar filenames compatible with the test build.
+    function displayLabel(label) {
+      return label.replace(/^塔露拉（56期）(?=·精[一二]$|$)/, '塔露拉');
+    }
     function getInfo(name) {
       let info = OPERATOR_INFO[name];
       if (info) return info;
@@ -1314,7 +1319,8 @@
         const boxProfit = boxMarket - boxPricedCost;
         const boxProfitCls = boxProfit > 0 ? 'pos' : (boxProfit < 0 ? 'neg' : '');
         const boxProfitSign = boxProfit > 0 ? '+' : '';
-        const localSrc = 'images/' + encodeURIComponent(series.series.replace(/:/g, '')) + '.jpg';
+        const extension = series.series === '明日方舟通行认证 56.0' ? '.png' : '.jpg';
+        const localSrc = 'images/' + encodeURIComponent(series.series.replace(/:/g, '')) + extension;
         const imgHtml = `<img src="${localSrc}" alt="${series.series}" onerror="imgFallback(this)" onclick="openImgView('${localSrc}')">`;
 
         const isComplete = ownedCount === series.passes.length;
@@ -1377,9 +1383,9 @@
               const hasE2 = series.passes.some(x => x.label === name + '·精二');
               if (hasE2) {
                 const tag = p.label.endsWith('·精一') ? '精一' : '精二';
-                cardHtml = `<div class="card-name" style="font-size:${fs}px">${name}</div><div class="card-tag">${tag}${qtyBadge}</div>`;
+                cardHtml = `<div class="card-name" style="font-size:${fs}px">${displayLabel(name)}</div><div class="card-tag">${tag}${qtyBadge}</div>`;
               } else {
-                cardHtml = `<div class="card-name" style="font-size:${fs}px">${name}</div><div class="card-tag">${qtyBadge}</div>`;
+                cardHtml = `<div class="card-name" style="font-size:${fs}px">${displayLabel(name)}</div><div class="card-tag">${qtyBadge}</div>`;
               }
             } else {
               cardHtml = `<div class="card-name" style="font-size:${fs}px">${p.label}</div><div class="card-tag">${qtyBadge}</div>`;
@@ -1683,7 +1689,7 @@
     function openCardSheet(series, label) {
       sheetCtx = { series, label };
       const pr = getPrice(series, label);
-      document.getElementById('sheetTitle').textContent = label;
+      document.getElementById('sheetTitle').textContent = displayLabel(label);
       document.getElementById('sheetSeries').textContent = series;
       document.getElementById('sheetMarket').value = (pr.market !== undefined && pr.market !== '') ? pr.market : '';
       renderLotRows(getLots(pr));
@@ -1740,7 +1746,7 @@
         // 取消拥有：若已录入价格，二次确认并提示价格将不保存
         const pr = getPrice(series, label);
         if (hasPrice(pr)) {
-          showConfirm('取消拥有', `「${label}」已录入价格信息，取消拥有后这些价格<b>将不会保存</b>。<br>确定取消拥有吗？`, () => doToggle(series, label));
+          showConfirm('取消拥有', `「${displayLabel(label)}」已录入价格信息，取消拥有后这些价格<b>将不会保存</b>。<br>确定取消拥有吗？`, () => doToggle(series, label));
           return;
         }
       }

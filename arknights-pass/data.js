@@ -72,6 +72,8 @@ window.PASS_DATA = [
   { series: "明日方舟通行认证 53.0", type: "main", year: "2026", characters: ["怒潮凛冬", "贝洛内", "电弧", "伯塔尼", "乌啾", "复奏", "协律"] },
   { series: "明日方舟通行认证 54.0", type: "main", year: "2026", characters: ["凯尔希·思衡托", "可露希尔", "维伊", "谬因", "裂响", "佩德洛", "哈蒂娅"] },
   { series: "明日方舟通行认证 55.0", type: "main", year: "2026", characters: ["予愿安洁莉娜", "珊比", "克莱门莎", "嘉辛塔", "时隙", "旅骨", "德·托莱多"] },
+  // 56.0 按整盒宣传图排列，塔露拉与特别通行认证分开建档。
+  { series: "明日方舟通行认证 56.0", type: "main", year: "2026", characters: ["塔露拉（56期）", "冻河", "国度", "机械师", "奥尔佳", "镜匠", "行铃"] },
 
   // ========== 音律联觉系列 ==========
   { series: "2021音律联觉SP-CanNot Wait For", type: "sp", year: "2021", characters: ["煌", "W", "风笛", "讯使", "红豆"] },
@@ -139,6 +141,12 @@ window.PASS_DATA = [
 
 // 干员信息：职业/星级/势力/国家（势力取自按势力总表，供卡片 logo 与搜索）
 window.OPERATOR_INFO = {
+  "塔露拉（56期）": { class: "近卫", rarity: 6, faction: "乌萨斯", nation: "乌萨斯", en: "Talulah", py: "talula", pyi: "tll" },
+  "冻河": { class: "辅助", rarity: 6, faction: "乌萨斯", nation: "乌萨斯", en: "Тоска", py: "donghe", pyi: "dh" },
+  "国度": { class: "特种", rarity: 6, faction: "乌萨斯", nation: "乌萨斯", en: "Территория", py: "guodu", pyi: "gd" },
+  "镜匠": { class: "重装", rarity: 5, faction: "罗德岛", nation: "罗德岛", en: "Caleido", py: "jingjiang", pyi: "jj" },
+  "奥尔佳": { class: "近卫", rarity: 5, faction: "乌萨斯", nation: "乌萨斯", en: "Ольга", py: "aoerjia", pyi: "aej" },
+  "行铃": { class: "特种", rarity: 4, faction: "米诺斯", nation: "米诺斯", en: "Herdbells", py: "xingling", pyi: "xl" },
   "12F": { class: "术师", rarity: 2, faction: "罗德岛", nation: "罗德岛", en: "12F", py: "f", pyi: "" },
   "Ace": { class: "", rarity: "", faction: "罗德岛", nation: "", en: "Ace", py: "ace", pyi: "a" },
   "CONFESS-47": { class: "先锋", rarity: 1, faction: "拉特兰", nation: "拉特兰", en: "CONFESS-47", py: "confess", pyi: "c" },

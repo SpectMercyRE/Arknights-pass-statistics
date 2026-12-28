@@ -1,5 +1,12 @@
 # Release Notes
 
+## v3.0.3
+
+新增通行认证 56.0，共 7 位干员、14 款通行证，配有整盒预览图及全部头像。
+
+### Changelog
+- Added Series 56.0 with seven operators, 14 passes, and a box preview.
+
 ## v3.0.2
 
 First public release.
